@@ -9,6 +9,12 @@
 onRecordValidate((e) => {
   const booking = e.record;
 
+  if (booking.getString("status") === "rejected") {
+    booking.set("rejectionReason", booking.getString("rejectionReason").trim());
+  } else {
+    booking.set("rejectionReason", "");
+  }
+
   if (
     booking.getString("user") &&
     (!booking.getString("requesterName").trim() ||

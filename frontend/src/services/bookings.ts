@@ -49,13 +49,27 @@ export const bookingsService = {
       filter: pb.filter('status = "pending" && user = {:user}', { user: userId }),
       requestKey: null,
     }),
+  listByUser: (userId: string) =>
+    pb.collection("bookings").getFullList<BookingRecord>({
+      filter: pb.filter("user = {:user}", { user: userId }),
+      sort: "-dateKey,-start",
+      expand: "hall",
+      requestKey: null,
+    }),
   create: (data: BookingInput) =>
     pb.collection("bookings").create<BookingRecord>(data, { expand: "hall" }),
   update: (
     id: string,
     data: Partial<Pick<Booking, "title" | "dateKey" | "start" | "end" | "status">>
   ) => pb.collection("bookings").update<BookingRecord>(id, data, { expand: "hall" }),
-  setStatus: (id: string, status: BookingStatus) =>
-    pb.collection("bookings").update<BookingRecord>(id, { status }, { expand: "hall,user" }),
+  setStatus: (id: string, status: BookingStatus, rejectionReason?: string) =>
+    pb.collection("bookings").update<BookingRecord>(
+      id,
+      {
+        status,
+        rejectionReason: status === "rejected" ? (rejectionReason?.trim() ?? "") : "",
+      },
+      { expand: "hall,user" }
+    ),
   remove: (id: string) => pb.collection("bookings").delete(id),
 };

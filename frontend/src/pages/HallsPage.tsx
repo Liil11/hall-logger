@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import Spinner from "../components/Spinner";
 import TopBar from "../components/TopBar";
+import UserReservations from "../components/UserReservations";
 import type { Hall, HallColor } from "../types/d.type";
 import { bookingsService, hallsService } from "../services/bookings";
 import { getRole } from "../utils/auth";
@@ -19,7 +20,9 @@ const HallsPage = () => {
   const [busy, setBusy] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
-  const admin = getRole() === "admin";
+  const role = getRole();
+  const admin = role === "admin";
+  const isUser = role === "user";
 
   useEffect(() => {
     Promise.all([hallsService.list(), bookingsService.list()])
@@ -147,6 +150,12 @@ const HallsPage = () => {
 
         {!error && halls.length === 0 && (
           <p className="text-sm text-slate-400">Belum ada tempat.</p>
+        )}
+
+        {isUser && (
+          <div className="mt-4 border-t border-slate-200 pt-6">
+            <UserReservations embedded />
+          </div>
         )}
       </main>
 

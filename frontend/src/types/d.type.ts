@@ -26,6 +26,7 @@ export interface Booking {
   start: string; // HH:MM
   end: string; // HH:MM
   status: BookingStatus;
+  rejectionReason?: string;
   user?: string; // requester user id, empty for admin-created bookings
   requesterName?: string;
   requesterUsername?: string;

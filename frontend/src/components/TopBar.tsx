@@ -31,14 +31,19 @@ const TopBar = () => {
           </>
         )}
         {role === "user" && (
-          <a
-            href="/profile"
-            className={`${buttonClass} gap-2 pl-1.5 pr-3`}
-            title="Edit profil"
-          >
-            <Avatar record={pb.authStore.record} size={24} />
-            <span className="hidden max-w-36 truncate sm:block">{name}</span>
-          </a>
+          <>
+            <a className={buttonClass} href="/reservations">
+              Reservasi Saya
+            </a>
+            <a
+              href="/profile"
+              className={`${buttonClass} gap-2 pl-1.5 pr-3`}
+              title="Edit profil"
+            >
+              <Avatar record={pb.authStore.record} size={24} />
+              <span className="hidden max-w-36 truncate sm:block">{name}</span>
+            </a>
+          </>
         )}
         {role ? (
           <button className={buttonClass} onClick={logout}>
