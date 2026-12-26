@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PB_VERSION: ${PB_VERSION:-0.41.1}
+    container_name: hall-logger
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      # Set your domain (e.g. hall.example.com) to enable built-in Let's Encrypt HTTPS.
+      # Leave empty to serve plain HTTP on port 80 (useful before DNS is pointed).
+      APP_DOMAIN: ${APP_DOMAIN:-}
+      TZ: ${TZ:-Asia/Jakarta}
+    volumes:
+      - pb_data:/pb/pb_data
+
+volumes:
+  pb_data:

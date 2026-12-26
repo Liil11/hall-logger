@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+frontend/.env
+frontend/.env.*
+**/node_modules
+**/dist
+**/dist-ssr
+backend/pb_data
+backend/bin
+graphify-out
+*.log
+README.md
+update.md
+docker-compose.yml
